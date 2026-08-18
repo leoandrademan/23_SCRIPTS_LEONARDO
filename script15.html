@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Data</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+
+        function validarData() {
+
+            var dataInput = document.getElementById("dataInput").value;
+            var formatoValido = /^\d{2}\/\d{2}\/\d{4}$/.test(dataInput);
+
+            var partes = dataInput.split("/");
+
+            var dia = parseInt(partes[0]);
+            var mes = parseInt(partes[1]);
+            var ano = parseInt(partes[2]);
+
+            if (mes < 1 || mes > 12 || ano <= 0) {
+                alert("A data " + dataInput + " NÃO é válida. (Mês ou ano inválido)");
+                return;
+            }
+
+            var diasPorMes = [
+                31, 28, 31, 30,
+                31, 30, 31, 31,
+                30, 31, 30, 31
+            ];
+
+            var ehBissexto = 
+                (ano % 4 == 0 && ano % 100 !== 0) || 
+                (ano % 400 == 0);
+
+            if (ehBissexto) {
+                diasPorMes[1] = 29;
+            }
+
+            if (dia < 1 || dia > diasPorMes[mes - 1]) {
+                alert("A data " + dataInput + " não é válida.");
+            } else {
+                alert("A data " + dataInput + " É uma data válida!");
+            }
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <h1>Validador de Data</h1><br>
+
+    <h3>Digite uma data:</h3>
+    <input type="text" id="dataInput" placeholder="Digite uma data dd/mm/aaaa">
+    <button onclick="validarData()">Validar Data</button>
+
+</body>
+</html>

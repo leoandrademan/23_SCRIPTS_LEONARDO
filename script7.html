@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turno</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type = "text/javascript">
+        function saudação() {
+            var turno = document.getElementById("Turno").value.toUpperCase();
+
+            if (turno == "M") {
+                alert("Bom dia!");
+            } else if (turno == "V") {
+                alert("Boa tarde!");
+            } else if (turno == "N") {
+                alert("Boa noite!");
+            } else {
+                alert("Valor inválido!");
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Turno</h1><br>
+    <input type="text" id="Turno" placeholder="Digite seu turno com M, V ou N">
+    <button onclick="saudação()">OK</button>
+</body>
+</html>

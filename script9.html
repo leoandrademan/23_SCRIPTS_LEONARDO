@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folha de Pagamento</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function folhaPagamento() {
+
+            var valorHora = parseFloat(document.getElementById("valorHora").value);
+            var horas = parseFloat(document.getElementById("horas").value);
+
+            var salarioBruto = valorHora * horas;
+
+            var percentualIR, ir, inss, sindicato, fgts, totalDescontos, salarioLiquido;
+
+            if (salarioBruto <= 2112) {
+                percentualIR = 0;
+            } else if (salarioBruto <= 2826.65) {
+                percentualIR = 7.5;
+            } else if (salarioBruto <= 3751.05) {
+                percentualIR = 15;
+            } else if (salarioBruto <= 4664.68) {
+                percentualIR = 22.5;
+            } else {
+                percentualIR = 27.5;
+            }
+
+            ir = salarioBruto * (percentualIR / 100);
+            inss = salarioBruto * 0.10;
+            sindicato = salarioBruto * 0.03;
+            fgts = salarioBruto * 0.11;
+
+            totalDescontos = ir + inss + sindicato;
+            salarioLiquido = salarioBruto - totalDescontos;
+
+            alert(
+                "Salário Bruto: R$ " + salarioBruto.toFixed(2) +
+                " | IR (" + percentualIR + "%): R$ " + ir.toFixed(2) +
+                " | INSS (10%): R$ " + inss.toFixed(2) +
+                " | Sindicato (3%): R$ " + sindicato.toFixed(2) +
+                " | FGTS (11%): R$ " + fgts.toFixed(2) +
+                " | Total de Descontos: R$ " + totalDescontos.toFixed(2) +
+                " | Salário Líquido: R$ " + salarioLiquido.toFixed(2)
+            );
+        }
+    </script>
+</head>
+<body>
+    <h1>Folha de Pagamento</h1>
+
+    <input type="text" id="valorHora" placeholder="Digite o valor da hora"><br>
+    <input type="text" id="horas" placeholder="Digite as horas trabalhadas"><br>
+    <button onclick="folhaPagamento()">Calcular</button>
+</body>
+</html>

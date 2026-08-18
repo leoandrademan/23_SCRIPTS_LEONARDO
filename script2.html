@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function enviar() {
+            var nota = parseInt(document.getElementById("nota").value);
+            if (nota < 70) {
+                alert("Sinto muito, você foi reprovado");
+            } else if ((nota > 99)) {
+                alert("Você foi aprovado com distinção");
+            } else {
+                alert("Você foi aprovado");
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Nota</h1>
+    <h3>Descubra se você foi aprovado ou não</h3>
+    <input type="text" name="nota" id="nota" placeholder="Digite sua nota">
+    <button onclick="enviar()">Enviar</button>
+</body>
+</html>

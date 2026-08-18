@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Ano Bissexto</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function verificarAno() {
+            var ano = parseInt(document.getElementById("ano").value);
+            var ehBissexto = ((ano % 4 == 0 && ano % 100 !== 0) || (ano % 400 == 0));
+
+                if (ehBissexto) {
+                    alert("O ano " + ano + " É bissexto! (Possui 366 dias)");
+                } else {
+                    alert("O ano " + ano + " NÃO é bissexto. (Possui 365 dias)");
+                }
+            }
+    </script>
+</head>
+
+<body>
+    <h1>Verificador de Ano Bissexto</h1> <br>
+    
+    <h3>Digite o ano:</h3>
+    <input type="text" id="ano" placeholder="Digite aqui"><br>
+
+    <button onclick="verificarAno()">Verificar Ano</button>
+</body>
+</html>

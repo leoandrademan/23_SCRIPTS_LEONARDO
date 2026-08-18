@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function descobrir(){
+            var diaSemana = document.getElementById("dia").value.toUpperCase();
+            if (diaSemana == "1"){
+                alert("Domingo")
+            }else
+            if (diaSemana == "2"){
+                alert("Segunda-Feira")
+            }else
+            if (diaSemana == "3"){
+                alert("Terça-Feira")
+            }else
+            if (diaSemana == "4"){
+                alert("Quarta-Feira")
+            }else 
+            if (diaSemana == "5"){
+                alert("Quinta-Feira")
+            }else
+            if (diaSemana == "6"){
+                alert("Sexta-Feira")
+            }else
+            if (diaSemana == "7"){
+                alert("Sabado")
+            }else{
+                alert("Valor Invalido")
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Dias da semana</h1>
+    <h3>Relacione os números com os dias da semana</h3>
+    <input type="text" id="dia" placeholder="Digite um número de 1 a 7"><br>
+    <button onclick="descobrir()">OK</button>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra de Frutas</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="text/javascript">
+
+        function calcular() {
+
+            var kgMorango = Number(document.getElementById("morango").value);
+            var kgMaca = Number(document.getElementById("maca").value);
+
+            var precoMorango;
+            var precoMaca;
+
+
+            if (kgMorango <= 5) {
+                precoMorango = kgMorango * 24.00;
+            }
+            else {
+                precoMorango = kgMorango * 20.00;
+            }
+
+
+            if (kgMaca <= 5) {
+                precoMaca = kgMaca * 14.80;
+            }
+            else {
+                precoMaca = kgMaca * 12.40;
+            }
+
+
+            var totalKg = kgMorango + kgMaca;
+            var precoTotal = precoMorango + precoMaca;
+
+
+            if (totalKg > 12 || precoTotal > 180.00) {
+                precoTotal = precoTotal * 0.90;
+            }
+
+
+            alert(
+                "Peso total: " + totalKg + " kg" +
+                " Valor final: R$ " + precoTotal.toFixed(2)
+            );
+
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <h1>Compra de Frutas</h1>
+
+    Quantidade de morangos (kg):
+    <input type="text" id="morango" placeholder="Digite aqui">
+
+    <br><br>
+
+    Quantidade de maçãs (kg):
+    <input type="text" id="maca" placeholder="Digite aqui">
+
+    <br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <h3 id="resultado"></h3>
+
+</body>
+</html>

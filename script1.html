@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vogal ou Consoante</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function enviar() {
+            var letra = document.getElementById("letra").value;{
+            }
+            if (letra == "a" || letra == "e" || letra == "i" || letra == "o" || letra == "u") {
+                alert("Essa letra é uma vogal");
+            } else {
+                alert("Essa letra é uma consoante");
+            }
+        }
+    </script>
+</head>
+<body>
+        <h1>Vogal ou Consoante</h1>
+        <h3>Descubra se um número é vogal ou é consoante</h3>
+    <input type="text" name="letra" id="letra" placeholder="Digite uma letra">
+    <button onclick="enviar()">Enviar</button>
+</body>
+</html>

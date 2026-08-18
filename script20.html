@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operações com números</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+
+function calcular() {
+
+    var n1 = Number(document.getElementById("num1").value);
+    var n2 = Number(document.getElementById("num2").value);
+
+    var operacao = prompt("Qual operação deseja realizar? (+, -, * ou /)");
+
+    var resultado;
+
+    if (operacao == "+") {
+        resultado = n1 + n2;
+    } 
+    else if (operacao == "-") {
+        resultado = n1 - n2;
+    } 
+    else if (operacao == "*") {
+        resultado = n1 * n2;
+    } 
+    else if (operacao == "/") {
+        resultado = n1 / n2;
+    } 
+    else {
+        alert("Operação inválida!");
+        return;
+    }
+
+
+    var parImpar;
+
+    if (resultado % 2 == 0) {
+        parImpar = "par";
+    } else {
+        parImpar = "ímpar";
+    }
+
+
+    var positivoNegativo;
+
+    if (resultado >= 0) {
+        positivoNegativo = "positivo";
+    } else {
+        positivoNegativo = "negativo";
+    }
+
+
+    var inteiroDecimal;
+
+    if (resultado == Math.floor(resultado)) {
+        inteiroDecimal = "inteiro";
+    } else {
+        inteiroDecimal = "decimal";
+    }
+
+
+    alert(
+        "Resultado: " + resultado +
+        " O número é " + parImpar +
+        ", " + positivoNegativo +
+        " e " + inteiroDecimal + "."
+    );
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+Calculadora
+
+Número 1:
+<input type="text" id="num1" placeholder="Digite aqui."><br><br>
+Número 2:
+<input type="text" id="num2" placeholder="Digite aqui."><br><br>
+<button onclick="calcular()">Calcular</button>
+
+</body>
+</html>

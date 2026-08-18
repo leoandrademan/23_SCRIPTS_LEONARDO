@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reajuste Salarial</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type = "text/javascript">
+        function reajuste() {
+            var salario = parseFloat(document.getElementById("salario").value);
+            var percentual, aumento, novoSalario;
+
+            if (salario <= 1480) {
+                percentual = 20;
+            } else if (salario <= 1900) {
+                percentual = 15;
+            } else if (salario <= 2500) {
+                percentual = 10;
+            } else {
+                percentual = 5;
+            }
+
+            aumento = salario * (percentual / 100);
+            novoSalario = salario + aumento;
+
+            alert(
+                "Salário antes do reajuste: R$ " + salario.toFixed(2) +
+                " Percentual de aumento: " + percentual + "%" +
+                " Valor do aumento: R$ " + aumento.toFixed(2) +
+                " Novo salário: R$ " + novoSalario.toFixed(2)
+            );
+        }
+    </script>
+</head>
+<body>
+    <h1>Reajuste Salarial</h1>
+    <input type="text" id="salario" placeholder="Digite o salário">
+    <button onclick="reajuste()">Calcular</button>
+</body>
+</html>

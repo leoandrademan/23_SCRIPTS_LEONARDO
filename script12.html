@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Triângulos</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function verificarTriangulo() {
+            var ladoA = parseFloat(document.getElementById("ladoA").value);
+            var ladoB = parseFloat(document.getElementById("ladoB").value);
+            var ladoC = parseFloat(document.getElementById("ladoC").value);
+            var ehTriangulo = ((ladoA + ladoB > ladoC) && (ladoA + ladoC > ladoB) && (ladoB + ladoC > ladoA));
+
+            if (ehTriangulo) {
+                if (ladoA === ladoB && ladoB === ladoC) {
+                    alert("Os lados formam um Triângulo Equilátero (3 lados iguais).");
+                } else if (ladoA === ladoB || ladoA === ladoC || ladoB === ladoC) {
+                    alert("Os lados formam um Triângulo Isósceles (2 lados iguais).");
+                } else {
+                    alert("Os lados formam um Triângulo Escaleno (3 lados diferentes).");
+                }
+            } else {
+                alert("Os valores informados NÃO podem formar um triângulo.");
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Verificador de Triângulos</h1>
+    
+    <h3>primeiro lado</h3>
+    <input type="text" id="ladoA" placeholder="Digite Aqui"><br>
+    <h3>Segundo lado</h3>
+    <input type="text" id="ladoB" placeholder="Digite Aqui"><br>
+    <h3>Terceiro lado</h3>
+    <input type="text" id="ladoC" placeholder="Digite Aqui"><br>
+    <button onclick="verificarTriangulo()">Verificar</button>
+</body>
+</html>
+</body>
+
+</html>

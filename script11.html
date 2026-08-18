@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas no Semestre</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function calcular(){
+            var nota1 = parseFloat(document.getElementById("nota1").value);
+            var nota2 = parseFloat(document.getElementById("nota2").value);
+            var calculo = (nota1 + nota2) / 2;
+            if ((calculo >= 90) && (calculo <= 100)){
+                alert("A - Aprovado")
+            } else if ((calculo >= 75) && (calculo < 90)){
+                alert("B - Aprovado")
+            } else if ((calculo >= 60) && (calculo < 75)){
+                alert("C - Aprovado")
+            } else if ((calculo >= 40) && (calculo < 60)){
+                alert("D - Reprovado")
+            } else if ((calculo >= 0) && (calculo < 40)){
+                alert("E - Reprovado")
+            } else {
+                alert("Invalido")
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Notas pelo Semestre</h1>
+    <h3>Digite suas notas</h3>
+    <input type="text" id="nota1" placeholder="Primeira nota"><br>
+    <input type="text" id="nota2" placeholder="Segunda nota"><br>
+    <button onclick="calcular()">OK</button>
+</body>
+</html>

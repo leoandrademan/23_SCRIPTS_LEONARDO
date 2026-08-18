@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa Eletrônico</title>
+
+    <link rel="stylesheet" href="style.css">
+
+<script type= "text/javascript">
+
+function sacar() {
+
+    var valor = parseInt(document.getElementById("valor").value);
+
+    if (valor < 10 || valor > 900) {
+        alert("Digite um valor entre 10 e 900 reais.");
+        return;
+    }
+
+    if (valor % 10 != 0) {
+        alert("O valor deve ser múltiplo de 10.");
+        return;
+    }
+
+
+    var notas = "";
+
+    var nota100 = Math.floor(valor / 100);
+    valor = valor % 100;
+
+    var nota50 = Math.floor(valor / 50);
+    valor = valor % 50;
+
+    var nota20 = Math.floor(valor / 20);
+    valor = valor % 20;
+
+    var nota10 = Math.floor(valor / 10);
+
+
+    if (nota100 > 0) {
+        notas += nota100 + " nota(s) de 100 reais ";
+    }
+
+    if (nota50 > 0) {
+        notas += nota50 + " nota(s) de 50 reais ";
+    }
+
+    if (nota20 > 0) {
+        notas += nota20 + " nota(s) de 20 reais ";
+    }
+
+    if (nota10 > 0) {
+        notas += nota10 + " nota(s) de 10 reais ";
+    }
+
+
+    alert(notas);
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>Caixa Eletrônico</h1> 
+<h3>Digite o valor do saque: </h3>
+<input type="text" id="valor">
+
+<button onclick="sacar()">Sacar</button>
+
+</body>
+</html>

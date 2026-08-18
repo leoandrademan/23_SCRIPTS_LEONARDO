@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Os 3 Números Decrescente</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function comparar() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+            var num3 = parseFloat(document.getElementById("num3").value);
+
+            if ((num1 > num2 && num1 > num3 && num2 > num3)) {
+                alert("Maior: "+ num1 +" Medio: "+ num2 +" Menor: "+ num3);
+            }else if ((num1 > num2 && num1 > num3 && num3 > num2)) {
+                alert("Maior: "+ num1 +" Medio: "+ num3 +" Menor: "+ num2);
+            } else if ((num2 > num1 && num2 > num3 && num1 > num3)) {
+                alert("Maior: "+ num2 +" Medio: "+ num1 +" Menor: "+ num3);
+            } else if ((num2 > num1 && num2 > num3 && num3 > num1)) {
+                alert("Maior: "+ num2 +" Medio: "+ num3 +" Menor: "+ num1);
+            } else if((num3 > num1 && num3 > num2 && num1 > num2)) {
+                alert("Maior: "+ num3 +" Medio: "+ num1 +" Menor: "+ num2);
+            } else if((num3 > num1 && num3 > num2 && num2 > num1)) {
+                alert("Maior: "+ num3 +" Medio: "+ num2 +" Menor: "+ num1);
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Verificador</h1>
+    <h3>Verifique os números em forma Decrescente</h3>
+    <input type="text" id="num1" placeholder="Digite o primeiro número"><br><br>
+    <input type="text" id="num2" placeholder="Digite o segundo número"><br><br>
+    <input type="text" id="num3" placeholder="Digite o terceiro número"><br><br>
+    <button onclick="comparar()">Comparar</button>
+</body>
+</html>

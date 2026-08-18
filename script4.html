@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armazem de Inteiros</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function feito() {
+            var num1 = parseInt(document.getElementById("num1").value);
+            var num2 = parseInt(document.getElementById("num2").value);
+            var antes = alert("Antes: Primeiro número = " + num1 + " e o Segundo número = " + num2);
+
+            var troca = num1;
+            num1 = num2;
+            num2 = troca;
+
+            var depois = alert("Depois: Primeiro número = " + num1 + " e o Segundo número = " + num2);
+        }
+    </script>
+</head>
+<body>
+    <h1>armazem</h1>
+    <input type="text" id="num1" placeholder="Digite o primeiro número"><br>
+    <input type="text" id="num2" placeholder="Digite o segundo número"><br>
+    <button onclick="feito()">OK</button>
+</body>
+</html>

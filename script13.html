@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Equação de 2º Grau</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+        function calcularEquacao() {
+            var a = parseFloat(document.getElementById("coefA").value);
+            var b = parseFloat(document.getElementById("coefB").value);
+            var c = parseFloat(document.getElementById("coefC").value);
+
+            if (a === 0) {
+                alert("Erro: O coeficiente 'a' não pode ser igual a 0 em uma equação do segundo grau.");
+            } else {
+                var delta = (b * b) - (4 * a * c);
+                if (delta < 0) {
+                    alert("Delta = " + delta + " A equação não possui raízes reais, pois o Delta é negativo.");
+                } else if (delta === 0) {
+                    var x = -b / (2 * a);
+                    alert("Delta = " + delta + " A equação possui uma única raiz real: x = " + x.toFixed(2));
+                } else {
+                    var raizDelta = Math.sqrt(delta);
+                    var x1 = (-b + raizDelta) / (2 * a);
+                    var x2 = (-b - raizDelta) / (2 * a);
+                    
+                    alert("Delta = " + delta + " A equação possui duas raízes reais e distintas: x1 = " + x1.toFixed(2) + " x2 = " + x2.toFixed(2));
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Calculadora de Equação do 2º Grau (ax² + bx + c = 0)</h1> <br>
+    
+    <h3>Coeficiente a:</h3>
+    <input type="text" id="coefA" placeholder="Digite o valor de a"><br>
+    <h3>Coeficiente b:</h3>
+    <input type="text" id="coefB" placeholder="Digite o valor de b"><br>
+    <h3>Coeficiente c:</h3>
+    <input type="text" id="coefC" placeholder="Digite o valor de c"><br>
+
+    <button onclick="calcularEquacao()">Calcular Raízes</button>
+</body>
+</html>

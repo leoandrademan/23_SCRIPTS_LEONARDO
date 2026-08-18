@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posto de Combustível</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="text/javascript">
+
+        function calcular() {
+
+            var litros = Number(document.getElementById("litros").value);
+            var tipo = document.getElementById("tipo").value;
+
+            var preco;
+            var desconto;
+
+
+            if (tipo == "A" || tipo == "a") {
+
+                preco = 4.39;
+
+                if (litros <= 20) {
+                    desconto = 0.03;
+                } 
+                else {
+                    desconto = 0.05;
+                }
+
+            }
+
+
+            else if (tipo == "G" || tipo == "g") {
+
+                preco = 6.79;
+
+                if (litros <= 20) {
+                    desconto = 0.04;
+                } 
+                else {
+                    desconto = 0.06;
+                }
+
+            }
+
+            var valor = litros * preco;
+            var valorFinal = valor - (valor * desconto);
+
+
+            alert(
+                "Litros: " + litros +
+                " Valor a pagar: R$ " + valorFinal.toFixed(2)
+            );
+
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <h2>Posto de Combustível</h2>
+
+    Quantidade de litros:
+    <input type="text" id="litros" placeholder="Digite aqui">
+
+    <br><br>
+
+    Combustível (A ou G):
+    <input type="text" id="tipo" placeholder="Digite A ou G">
+
+    <br><br>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <h3 id="resultado"></h3>
+
+</body>
+</html>

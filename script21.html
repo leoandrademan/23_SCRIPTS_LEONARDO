@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionário do Crime</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="text/javascript">
+
+    function verificarCrime() {
+
+    var pontos = 0;
+
+    var p1 = prompt("Telefonou para a vítima? (sim/não)");
+    var p2 = prompt("Esteve no local do crime? (sim/não)");
+    var p3 = prompt("Mora perto da vítima? (sim/não)");
+    var p4 = prompt("Devia para a vítima? (sim/não)");
+    var p5 = prompt("Já trabalhou com a vítima? (sim/não)");
+
+
+    if (p1 == "sim") {
+        pontos++;
+    }
+
+    if (p2 == "sim") {
+        pontos++;
+    }
+
+    if (p3 == "sim") {
+        pontos++;
+    }
+
+    if (p4 == "sim") {
+        pontos++;
+    }
+
+    if (p5 == "sim") {
+        pontos++;
+    }
+
+
+    var resultado;
+
+
+    if (pontos == 5) {
+        resultado = "Assassino";
+    }
+    else if (pontos >= 3 && pontos <= 4) {
+        resultado = "Cúmplice";
+    }
+    else if (pontos == 2) {
+        resultado = "Suspeita";
+    }
+    else {
+        resultado = "Inocente";
+    }
+
+
+    alert("Classificação: " + resultado);
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+Questionário do Crime
+
+<button onclick="verificarCrime()">Responder</button>
+
+</body>
+</html>
